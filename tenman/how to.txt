@@ -1,0 +1,65 @@
+# If you use psql
+psql -U postgres -h localhost -p 5432 -c "CREATE DATABASE tenantmaster;"
+``
+
+npm i -D prisma tsx
+npm i @prisma/client bcryptjs
+
+
+# 1) Generate Prisma client
+npm run prisma:generate
+
+# 2) Create & apply initial migration
+npm run prisma:migrate -- -n init
+
+# 3) Seed data (org + admin user)
+npm run prisma:seed
+
+# 4) Optional: Inspect data in GUI
+npm run prisma:studio
+
+npm run dev
+
+
+next,,,
+
+npm i jose zod
+
+npm run dev
+
+
+🔧 Note on imports:
+If any of those pages used relative imports (e.g., ../../components/...) they may break after moving. Prefer your path alias @/components/... (set in tsconfig.json). If you see any build errors, update those imports to use @/….
+
+
+ Test Flow
+
+npm run dev
+Visit http://localhost:4028/login
+Login as admin@acme.test / Admin@12345 → You should be redirected to /dashboard → then to your role’s page (ADMIN → /tenant-management).
+Click Logout (top-right) → You should land at /login.
+Go to /forgot-password → enter admin@acme.test → check your server console for a DEV EMAIL log with a reset link.
+Open that /reset-password/{token} URL → set a new password → redirected to /login.
+Test an invite:
+
+For now you can call the invite API from Thunder Client/Postman
+
+
+POST http://localhost:4028/api/users/invite
+Body JSON:
+{
+  "email": "owner1@example.com",
+  "role": "OWNER"
+}
+
+Check server console for DEV EMAIL invite URL → open /accept-invite/{token} → create account → you’ll be auto-logged-in and redirected to /dashboard → /property-owner-dashboard
+
+npm run prisma:generate
+npm run prisma:migrate -- -n payments_v1
+npm run prisma:seed
+
+GET http://localhost:4028/api/invoices
+
+npm run prisma:generate
+npm run prisma:migrate -- -n add_phone_on_user
+npm run prisma:seed
